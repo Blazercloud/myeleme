@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.takeout.business.dao.BusinessDao">
+
+    <select id="login" resultType="com.takeout.business.pojo.Business">
+        SELECT * FROM business
+        WHERE account = #{account} AND password = #{password}
+    </select>
+
+    <insert id="addBusiness" parameterType="com.takeout.business.pojo.Business">
+        INSERT INTO business(account, password, business_name, business_address, business_explain, star_price, delivery_price)
+        VALUES (#{account}, #{password}, #{businessName}, #{businessAddress}, #{businessExplain}, #{starPrice}, #{deliveryPrice})
+    </insert>
+
+    <update id="updateBusiness" parameterType="com.takeout.business.pojo.Business">
+        UPDATE business
+        SET business_name = #{businessName},
+            business_address = #{businessAddress},
+            business_explain = #{businessExplain},
+            star_price = #{starPrice},
+            delivery_price = #{deliveryPrice}
+        WHERE business_id = #{businessId}
+    </update>
+
+    <delete id="deleteBusiness" parameterType="long">
+        DELETE FROM business WHERE business_id = #{businessId}
+    </delete>
+
+    <select id="findById" resultType="com.takeout.business.pojo.Business">
+        SELECT * FROM business WHERE business_id = #{businessId}
+    </select>
+
+    <select id="findAll" resultType="com.takeout.business.pojo.Business">
+        SELECT * FROM business
+    </select>
+
+</mapper>
